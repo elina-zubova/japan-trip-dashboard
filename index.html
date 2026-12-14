@@ -36,6 +36,11 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .who b:nth-child(1){background:#e9ecff;color:#3245d1}.who b:nth-child(2){background:#ffe9e2;color:#b2401c}
 .who span{font-size:13px;color:rgba(255,255,255,.85);margin-left:8px}
 
+.takeaway{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:14px}
+.takeaway a{display:inline-flex;align-items:center;gap:9px;padding:0 18px;min-height:46px;border-radius:12px;background:white;color:#075e57;text-decoration:none;font-weight:700;font-size:16px}
+.takeaway a:hover{background:#dff6f3}
+.takeaway a:focus-visible{outline:3px solid white;outline-offset:4px}
+.takeaway span{text-shadow:0 1px 4px #111}
 /* overview */
 .over{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:28px 0 8px;align-items:start}
 .mapbox{background:var(--sea);border-radius:18px;overflow:hidden;position:relative}
@@ -229,6 +234,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
       <span class="pill"><svg class="i"><use href="#ski"/></svg>5 ski days</span>
       <span class="who" title="Shared by two"><b>A</b><b>M</b><span>Sample trip</span></span>
     </div>
+    <div class="takeaway"><a href="Japan-in-winter.pdf" download><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v4h14v-4"/></svg>Download free planner (PDF)</a><span>Fill in your dates · Booking checklist · AI prompt</span></div>
   </div>
 </header>
 
