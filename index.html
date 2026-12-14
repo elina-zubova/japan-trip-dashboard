@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japan in winter</title>
+<meta name="description" content="Explore a sample ski trip through Japan. Tick off reservations and watch the route light up.">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#0f1114);--layer:light-dark(#f4f5f7,#171a1e);--card:light-dark(#ffffff,#1b1f24);
+--ink:light-dark(#12151a,#eceef1);--mute:light-dark(#5d6470,#9aa2ad);--faint:light-dark(#8a919b,#6f7782);
+--line:light-dark(#e6e8ec,#2a2f36);--land:light-dark(#ffffff,#20252b);--coast:light-dark(#b9c7d6,#2d333b);--sea:light-dark(#d6e2ee,#131c26);
+--acc:light-dark(#3245d1,#8d9bff);--acc-soft:light-dark(#eef0fd,#232845);
+--ok:light-dark(#16824f,#4fd195);--ok-soft:light-dark(#e7f5ee,#15281f);
+--due:light-dark(#a8530a,#f5b264);--due-soft:light-dark(#fdf1e4,#2c2114)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+::selection{background:var(--acc);color:#fff}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;letter-spacing:-.02em}
+a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* cover */
+.cover{position:relative;min-height:min(40vh,440px);display:flex;align-items:flex-end;color:#fff;background:#3a4652 url(img/hakuba.webp) center 38%/cover no-repeat}
+.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,18,0) 30%,rgba(8,12,18,.72) 100%)}
+.cover .wrap{position:relative;width:100%;padding-top:72px;padding-bottom:24px}
+.cover h1{font-size:clamp(36px,7vw,52px);font-weight:700;line-height:1.02}
+.cover p{margin:8px 0 0;font-size:17px;color:rgba(255,255,255,.88)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:14px;font-weight:600}
+.pill.solid{background:#fff;color:#12151a;border-color:#fff}
+.who{display:inline-flex;align-items:center;margin-left:auto}
+.who b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:2px solid #fff;margin-left:-8px}
+.who b:nth-child(1){background:#e9ecff;color:#3245d1}.who b:nth-child(2){background:#ffe9e2;color:#b2401c}
+.who span{font-size:13px;color:rgba(255,255,255,.85);margin-left:8px}
+
+/* overview */
+.over{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:28px 0 8px;align-items:start}
+.mapbox{background:var(--sea);border-radius:18px;overflow:hidden;position:relative}
+.mapbox svg{display:block;width:100%;height:auto}
+.land{fill:var(--land);stroke:var(--coast);stroke-width:2}
+.leg{fill:none;stroke-linecap:round}
+.leg.base{stroke:var(--faint);stroke-width:2.2;stroke-dasharray:2 7;opacity:.7}
+.leg.lit{stroke:var(--acc);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1)}
+.leg.lit.on{stroke-dashoffset:0}
+.pin circle{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.pin.ok circle{fill:var(--acc);stroke:var(--acc)}
+.pin text{font:600 21px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:6px;stroke-linejoin:round}
+.pin .n{font-size:15px;fill:var(--card);stroke:none;font-weight:700}
+.pin.ok .n{fill:#fff}
+.air{fill:var(--mute)}
+.legend{position:absolute;left:14px;bottom:12px;display:flex;gap:14px;font-size:12px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:3px;background:var(--acc)}
+.legend i.d{height:2px;background:repeating-linear-gradient(90deg,var(--faint) 0 2px,transparent 2px 6px)}
+.sum h2{font-size:26px}
+.sum .line{color:var(--mute);margin:6px 0 16px}
+.prog{margin:0 0 6px;font-size:17px;color:var(--mute)}
+.prog b{color:var(--ink)}
+.track{height:8px;border-radius:4px;background:var(--layer);overflow:hidden;margin-bottom:6px}
+.track i{display:block;height:100%;width:100%;background:var(--ok);transform-origin:left;transform:scaleX(0);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.sync{font-size:13px;color:var(--faint);display:flex;align-items:center;gap:6px;min-height:20px}
+.sync .dotlive{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.sync.live .dotlive{background:var(--ok)}
+.stops{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stops::-webkit-scrollbar{display:none}
+.stop{border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0}
+.stop:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stop .ph{height:110px;background:var(--layer) center/cover no-repeat}
+.stop .tx{padding:10px 12px 12px}
+.stop b{display:block;font-size:15px}
+.stop small{display:block;color:var(--mute);font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--due-soft);color:var(--due)}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge svg.i{width:13px;height:13px;stroke-width:2.4}
+
+/* route strip */
+.rs{display:flex;align-items:center;gap:5px;padding:0 0 10px;font-size:12px;font-weight:600;color:var(--mute)}
+.rs span{white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.rs span:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;border:2px solid var(--faint);background:var(--bg)}
+.rs span.ok{color:var(--ink)}.rs span.ok:before{background:var(--acc);border-color:var(--acc)}
+.rs i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden;min-width:14px}
+.rs i b{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.rs i.on b{transform:scaleX(1)}
+/* tabs */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);margin-top:20px}
+.seg{display:flex;gap:4px;padding:10px 0 8px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:var(--mute);font-weight:600;font-size:15px;line-height:1;font-family:inherit;cursor:pointer;white-space:nowrap}
+.seg button:hover{background:var(--layer);color:var(--ink)}
+.seg button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.chips button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg .ct{font-size:12px;font-weight:700;opacity:.7}
+[role=tabpanel]{padding:24px 0 40px}
+[role=tabpanel][hidden]{display:none}
+.intro{display:flex;gap:10px;align-items:flex-start;background:var(--layer);border-radius:14px;padding:14px 16px;margin-bottom:22px;font-size:15px;color:var(--ink);max-width:760px}
+.intro svg.i{color:var(--acc);margin-top:2px}
+
+/* itinerary */
+.days{max-width:760px}
+.day{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:0;padding-top:0}
+.dnum{text-align:center}
+.dnum small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.dnum b{display:block;font-size:28px;letter-spacing:-.03em;line-height:1.05}
+.dnum em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.day.today .dnum b{color:var(--acc)}
+.dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dh h3{font-size:19px}
+.dh .tg{font-size:12px;font-weight:700;color:var(--acc);background:var(--acc-soft);padding:2px 8px;border-radius:10px}
+.ev{list-style:none;margin:0;padding:0;position:relative}
+.ev:before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:1px}
+.ev li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:start;padding:7px 0}
+.ev .ic{width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);position:relative}
+.ev .ic svg.i{width:16px;height:16px}
+.ev li.k .ic{background:var(--acc);border-color:var(--acc);color:#fff}
+.ev .x{font-weight:600;padding-top:5px}
+.ev .s{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:1px}
+.ev time{font-size:14px;font-weight:600;color:var(--mute);padding-top:6px;white-space:nowrap}
+
+/* bookings */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips button{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;font-size:15px;font-family:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px;align-items:start}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 8px}
+.grp>h3{display:flex;justify-content:space-between;align-items:center;font-size:17px;padding:12px 0 6px}
+.grp>h3 span{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0}
+.it{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.grp>h3+.it{border-top:0}
+.it input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:1px 0 0 2px;border:2px solid var(--faint);border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.it input:checked{background:var(--ok);border-color:var(--ok)}
+.it input:checked:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.it input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.it .t{font-weight:600}
+.it.done .t{color:var(--mute)}
+.it .d{font-size:14px;color:var(--mute);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--layer);color:var(--mute)}
+.tag svg.i{width:13px;height:13px}
+.tag.due{background:var(--due-soft);color:var(--due)}
+.tag.src{background:var(--acc-soft);color:var(--acc)}
+.empty{color:var(--mute);padding:20px 0}
+
+/* places */
+.pg{padding:16px 16px 6px}
+.city{display:flex;align-items:center;gap:14px;padding-bottom:12px}
+.city .ph{width:52px;height:52px;border-radius:12px;background:var(--layer) center/cover no-repeat;flex:none}
+.city h2{font-size:20px}
+.city small{display:flex;align-items:center;gap:5px;color:var(--ok);font-size:13px;font-weight:600;margin-top:3px}
+.city small svg.i{width:14px;height:14px}
+.p{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.p .ic{width:30px;height:30px;border-radius:9px;background:var(--layer);display:grid;place-items:center;color:var(--ink)}
+.p .ic svg.i{width:16px;height:16px}
+.pv{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:1px;font-size:12px;font-weight:600;color:var(--acc)}
+.pv svg.i{width:13px;height:13px}
+.it.done .tag.due{display:none}
+.p b{display:block}
+.p .d{font-size:14px;color:var(--mute);margin-top:2px}
+.out{max-width:760px;margin-top:40px;background:var(--layer);border-radius:16px;padding:18px 20px}
+.out h3{font-size:18px;margin-bottom:4px}
+.out>p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.out ul{list-style:none;margin:0;padding:0}
+.out li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.out li:first-child{border-top:0}
+.out li svg.i{color:var(--faint);margin-top:2px}
+.out li span{color:var(--mute)}
+.out li b{text-decoration:line-through;text-decoration-color:var(--faint);font-weight:600}
+
+/* how */
+.how{background:var(--layer);padding:44px 0 36px;margin-top:8px}
+.how h2{font-size:28px;margin-bottom:6px}
+.how .lead{color:var(--mute);margin:0 0 24px;max-width:60ch}
+.hw{list-style:none;margin:0;padding:0;max-width:760px}
+.hw li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.hw li:first-child{border-top:0}
+.hw .ic{width:40px;height:40px;border-radius:12px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}
+.hw .ic svg.i{width:20px;height:20px}
+.hw b{display:block;font-size:17px;margin-bottom:3px}
+.hw p{margin:0 0 8px;color:var(--mute);font-size:15px;max-width:60ch}
+.go{font:inherit;font-size:15px;font-weight:600;color:var(--acc);background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.go:hover{text-decoration-thickness:2px}
+.go:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+.credits{font-size:12px;color:var(--faint);margin-top:28px;line-height:1.6}
+.credits a{color:inherit}
+
+@media(max-width:860px){.over{grid-template-columns:1fr;gap:18px;padding-top:20px}.stops{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:2px 20px 6px;margin:0 -20px;scrollbar-width:none}.stop{flex:0 0 156px;scroll-snap-align:start}.stop .ph{height:64px}.cover{min-height:34vh}.sum .line{display:none}.stop .tx{padding:8px 12px 10px}.badge{margin-top:6px}.sum .line{margin:4px 0 10px}.sum h2{font-size:23px}.over{padding-top:16px;gap:14px}.bar{margin-top:14px}}
+@media(max-width:520px){.wrap{padding:0 16px}.stops{padding:2px 16px 6px;margin:0 -16px;scroll-padding-inline:16px}.pin text{font-size:30px;stroke-width:8px}.pin .n{font-size:20px}.pin circle{r:17px}.legend{font-size:11px;left:10px;bottom:8px}.rs{font-size:12px;gap:6px}.rs span:before{display:none}.rs i{min-width:16px}.seg{gap:2px}.seg button{padding:0 9px;font-size:13.5px}.seg button svg.i{display:none}.day{grid-template-columns:48px minmax(0,1fr);gap:12px}.dnum b{font-size:24px}.who span{display:none}.cover p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.leg.lit,.rs i b{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+<symbol id="train" viewBox="0 0 24 24"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></symbol>
+<symbol id="bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+<symbol id="bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+<symbol id="food" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+<symbol id="drink" viewBox="0 0 24 24"><path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></symbol>
+<symbol id="coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></symbol>
+<symbol id="ski" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></symbol>
+<symbol id="onsen" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+<symbol id="see" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="fish" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1.17 1.69-1.34 3.82-.5 5.67"/><path d="M7 13.33c0 2.67-1.42 4.7-4.27 5.17-1.17-1.69-1.34-3.82-.5-5.67"/></symbol>
+<symbol id="xo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+<symbol id="checks" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+</svg>
+
+<header class="cover">
+  <div class="wrap">
+    <h1>Japan in winter</h1>
+    <p>2–16 Feb · Shinjuku, Hakuba, Nozawa Onsen, Kanazawa, Tokyo</p>
+    <div class="meta">
+      <span class="pill solid" id="countdown"><svg class="i"><use href="#cal"/></svg><span>–</span></span>
+      <span class="pill"><svg class="i"><use href="#ski"/></svg>5 ski days</span>
+      <span class="who" title="Shared by two"><b>A</b><b>M</b><span>Sample trip</span></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="over" aria-label="Route">
+    <div class="mapbox">
+      <svg id="map" viewBox="105 236 850 390" role="img" aria-label="Route map of the trip across central Japan">
+        <path class="land" d="M-118 947L-110 944L-108 945L-123 953L-125 955L-131 956L-132 960L-137 960L-138 966L-142 966L-144 970L-157 979L-166 983L-171 987L-169 989L-175 998L-181 1000L-181 1006L-188 1013L-193 1023L-198 1040L-202 1067L-204 1069L-210 1058L-216 1057L-215 1053L-227 1039L-229 1032L-239 1028L-243 1023L-246 1016L-273 1011L-277 1007L-299 1011L-302 1014L-322 1024L-325 1029L-324 1032L-327 1035L-339 1038L-346 1045L-346 1042L-348 1040L-351 1043L-358 1051L-358 1057L-355 1064L-358 1073L-364 1079L-362 1085L-365 1087L-366 1084L-368 1084L-372 1090L-384 1108L-384 1113L-385 1114L-391 1110L-397 1113L-400 1121L-401 1129L-398 1138L-400 1145L-402 1147L-406 1146L-407 1149L-407 1157L-399 1165L-395 1172L-395 1176L-400 1178L-404 1175L-407 1168L-414 1164L-418 1165L-420 1169L-421 1166L-424 1166L-431 1172L-435 1172L-440 1169L-448 1162L-456 1164L-462 1169L-463 1160L-448 1137L-464 1137L-474 1131L-471 1134L-479 1133L-480 1137L-477 1140L-483 1141L-488 1132L-484 1129L-486 1124L-483 1120L-488 1110L-497 1107L-501 1115L-503 1114L-499 1104L-491 1107L-488 1107L-486 1104L-490 1104L-488 1098L-492 1094L-487 1094L-485 1091L-493 1089L-494 1083L-490 1082L-496 1077L-497 1079L-500 1079L-501 1076L-497 1075L-490 1076L-490 1079L-486 1083L-482 1081L-483 1077L-481 1074L-475 1071L-479 1066L-476 1064L-482 1065L-486 1061L-486 1058L-479 1053L-486 1053L-497 1055L-504 1052L-503 1050L-497 1047L-496 1040L-500 1043L-502 1041L-501 1036L-499 1032L-499 1030L-501 1030L-500 1029L-496 1026L-506 1021L-513 1023L-515 1022L-524 1027L-542 1038L-545 1043L-550 1042L-548 1038L-562 1047L-565 1046L-551 1034L-539 1031L-541 1028L-538 1026L-530 1024L-527 1022L-523 1022L-518 1018L-498 1007L-493 1000L-483 989L-466 981L-454 970L-450 961L-452 950L-448 931L-441 930L-440 925L-438 920L-438 912L-423 900L-413 897L-412 892L-412 888L-417 888L-417 886L-412 886L-410 882L-395 900L-387 919L-379 925L-376 925L-359 920L-359 916L-346 913L-340 915L-331 914L-315 918L-309 915L-297 902L-293 895L-292 885L-293 873L-297 867L-307 857L-298 862L-294 863L-291 862L-288 865L-283 863L-270 851L-254 843L-250 836L-244 833L-241 834L-231 839L-226 838L-220 839L-217 833L-214 836L-212 830L-209 830L-207 833L-206 844L-202 844L-197 838L-188 844L-190 850L-180 855L-176 859L-167 859L-160 868L-155 868L-151 865L-140 865L-134 863L-132 859L-131 862L-134 867L-132 866L-126 862L-129 868L-129 872L-132 873L-126 874L-132 888L-132 897L-134 905L-133 911L-129 912L-129 909L-127 909L-123 918L-117 921L-118 923L-116 924L-116 931L-119 935L-123 937L-126 942L-123 943L-114 943L-114 944L-118 945ZM-330 819L-331 823L-343 839L-353 845L-355 844L-355 841L-349 839L-348 835L-349 833L-357 832L-354 828L-356 824L-359 823L-362 833L-370 840L-366 843L-365 847L-366 851L-369 853L-373 850L-384 859L-387 857L-388 845L-381 838L-381 846L-378 845L-375 838L-372 838L-372 836L-378 832L-384 830L-387 832L-386 838L-390 842L-415 846L-424 852L-427 847L-433 852L-440 855L-437 861L-438 862L-450 864L-457 870L-462 870L-464 866L-472 871L-474 871L-476 869L-473 866L-483 852L-483 843L-478 842L-480 838L-484 836L-493 839L-499 835L-509 839L-515 843L-530 862L-526 877L-527 882L-533 889L-533 898L-531 913L-536 920L-544 924L-544 929L-540 944L-554 955L-560 957L-559 954L-556 951L-554 945L-552 947L-549 946L-548 943L-550 938L-557 933L-571 928L-576 921L-591 911L-594 912L-598 917L-596 917L-596 918L-603 917L-604 914L-596 907L-596 906L-610 899L-616 902L-619 901L-628 906L-632 906L-634 903L-636 906L-634 911L-637 914L-639 914L-640 910L-641 911L-647 909L-653 904L-655 906L-654 908L-660 915L-663 911L-665 915L-668 914L-666 908L-668 903L-678 919L-690 927L-692 924L-696 925L-697 921L-704 925L-707 921L-706 916L-713 911L-716 905L-727 901L-731 908L-745 922L-747 929L-753 924L-753 921L-750 921L-748 917L-747 909L-749 905L-748 900L-749 897L-754 897L-756 888L-748 879L-746 873L-751 858L-755 853L-752 849L-750 838L-743 838L-741 836L-728 832L-730 830L-741 828L-742 830L-744 829L-742 824L-737 820L-733 823L-733 825L-732 826L-727 826L-721 823L-717 826L-711 826L-710 833L-705 835L-701 830L-704 826L-705 822L-701 823L-691 821L-686 827L-693 824L-695 825L-699 835L-694 832L-679 830L-678 825L-664 823L-664 817L-656 808L-658 804L-653 802L-644 794L-641 791L-640 784L-634 783L-634 775L-631 773L-624 776L-620 771L-609 771L-590 763L-588 754L-584 753L-567 738L-561 730L-558 730L-556 723L-527 697L-522 696L-514 691L-512 685L-503 678L-499 668L-484 656L-478 653L-478 651L-460 643L-456 636L-454 624L-455 621L-461 617L-463 615L-461 613L-442 611L-441 610L-446 607L-437 604L-427 599L-405 597L-404 592L-394 591L-391 585L-389 584L-386 585L-385 579L-374 588L-363 583L-363 586L-360 587L-356 585L-349 585L-346 586L-355 590L-358 593L-356 601L-345 608L-333 610L-330 609L-326 602L-312 596L-303 594L-278 600L-248 597L-232 593L-228 596L-194 591L-186 587L-184 583L-173 581L-171 577L-156 572L-144 565L-135 567L-100 566L-94 568L-93 570L-89 568L-87 568L-86 570L-79 571L-73 567L-73 565L-69 561L-62 561L-52 554L-53 551L-32 546L-29 544L-25 547L-18 557L-16 565L-17 568L-20 566L-24 568L-26 575L-35 587L-35 591L-32 592L-32 588L-25 582L-24 586L-22 587L-27 588L-27 592L-16 598L-13 595L-11 599L-14 607L-13 611L-8 603L-1 605L0 604L0 599L-4 600L-8 598L-10 593L-6 589L3 588L7 582L11 579L9 586L14 588L13 596L16 596L19 591L18 601L28 602L41 592L45 593L40 596L39 602L37 603L41 605L54 602L58 598L58 594L53 596L51 592L49 591L51 588L56 586L59 590L63 590L66 594L68 595L72 593L69 591L67 585L69 584L71 586L76 584L69 571L71 571L78 576L84 575L87 578L92 574L97 573L97 571L94 568L96 561L95 558L93 559L93 553L103 546L108 558L105 563L108 568L112 567L115 556L117 543L112 533L99 521L99 510L93 503L94 497L100 492L107 474L120 456L122 450L120 446L121 445L127 445L133 442L146 430L150 425L158 421L164 416L172 407L207 360L215 346L228 313L228 308L225 305L228 294L220 279L221 264L218 259L216 259L216 262L213 261L212 259L214 249L218 243L216 240L222 231L220 223L225 216L240 207L247 205L251 207L256 207L279 196L286 189L316 180L323 183L325 185L324 192L326 193L325 198L321 199L315 198L309 201L308 204L306 211L308 216L311 216L309 225L305 229L294 228L285 231L279 241L278 245L272 248L269 252L258 245L260 241L259 241L255 244L249 254L247 260L249 261L249 266L248 267L245 267L243 274L246 275L252 273L256 273L261 279L263 280L267 278L271 270L273 269L275 269L276 297L271 303L271 308L265 317L268 324L280 333L293 339L307 339L316 340L322 339L325 335L331 331L337 315L336 311L338 306L341 304L350 299L381 292L416 278L433 267L442 263L450 254L461 256L474 252L488 242L506 223L525 212L530 206L543 181L553 173L558 166L568 132L571 125L576 118L611 92L622 91L636 85L651 74L671 52L677 5L682 -11L688 -22L700 -51L705 -58L719 -72L729 -86L749 -152L753 -179L755 -184L761 -186L766 -192L775 -229L777 -275L773 -284L771 -295L761 -306L754 -310L746 -309L741 -303L727 -302L718 -316L717 -320L720 -321L717 -323L717 -332L724 -328L737 -323L744 -328L751 -335L763 -357L766 -366L765 -371L769 -380L771 -405L758 -418L757 -444L755 -450L753 -453L746 -452L743 -454L743 -457L750 -464L754 -465L756 -470L760 -472L766 -485L774 -490L787 -486L800 -494L803 -492L807 -494L812 -500L816 -512L819 -529L820 -544L828 -535L830 -536L828 -543L831 -544L835 -544L833 -547L825 -546L823 -549L821 -547L820 -556L817 -561L808 -564L808 -566L809 -567L817 -567L820 -569L824 -593L832 -588L839 -579L844 -576L847 -576L852 -579L854 -584L858 -585L866 -584L872 -579L874 -574L872 -560L874 -547L879 -517L884 -508L892 -504L900 -505L909 -514L912 -521L910 -525L912 -527L907 -529L910 -529L910 -533L915 -541L917 -540L919 -538L925 -536L930 -530L929 -525L943 -521L947 -515L954 -512L958 -513L964 -520L971 -536L974 -561L980 -571L976 -582L968 -593L964 -596L960 -596L956 -589L957 -588L960 -592L958 -587L943 -576L930 -579L924 -574L910 -572L905 -569L902 -565L900 -565L894 -568L894 -579L896 -581L897 -591L901 -607L903 -608L906 -625L917 -638L918 -642L917 -647L918 -650L919 -652L934 -639L944 -638L951 -634L966 -619L979 -612L986 -611L997 -616L1010 -627L1011 -625L1009 -620L1010 -617L1004 -603L998 -572L1000 -565L998 -545L1001 -500L1006 -470L1015 -448L1022 -441L1029 -444L1032 -439L1037 -435L1057 -411L1063 -397L1067 -391L1074 -378L1069 -373L1069 -369L1078 -364L1080 -360L1075 -355L1073 -351L1074 -346L1087 -333L1092 -331L1094 -322L1090 -316L1095 -307L1096 -298L1101 -284L1101 -280L1099 -275L1096 -258L1093 -251L1094 -248L1102 -256L1106 -257L1105 -245L1112 -238L1109 -233L1103 -225L1092 -220L1095 -216L1099 -216L1103 -219L1106 -224L1110 -221L1107 -218L1105 -211L1097 -210L1090 -204L1094 -202L1084 -193L1087 -192L1091 -193L1097 -197L1097 -192L1086 -185L1089 -181L1083 -181L1083 -176L1091 -176L1092 -171L1088 -168L1084 -167L1080 -167L1080 -164L1082 -163L1088 -163L1086 -159L1083 -157L1074 -156L1085 -147L1086 -144L1082 -143L1073 -146L1070 -143L1079 -137L1071 -136L1071 -134L1076 -130L1075 -129L1068 -130L1058 -130L1055 -132L1058 -122L1055 -122L1052 -119L1055 -118L1055 -114L1051 -114L1047 -118L1046 -120L1049 -123L1042 -124L1040 -121L1041 -108L1046 -94L1042 -96L1039 -102L1031 -100L1031 -87L1020 -76L1028 -68L1028 -63L1027 -62L1024 -64L1019 -59L1011 -54L1012 -51L1022 -49L1023 -48L1019 -41L1011 -35L1019 -28L1022 -31L1025 -25L1024 -17L1021 -19L1019 -22L1016 -13L1018 -10L1012 -7L1012 -6L1015 2L1020 -0L1023 0L1025 3L1020 2L1017 6L1021 8L1022 17L1024 20L1021 27L1015 22L1011 21L1011 16L1004 12L1007 6L1005 4L1000 5L989 -2L984 -2L967 3L963 6L962 16L959 16L955 6L952 7L950 6L947 8L941 19L947 18L947 22L936 32L928 48L921 73L920 90L922 106L932 124L937 139L935 149L938 156L940 212L935 243L935 262L931 271L929 290L927 297L921 303L906 309L901 314L899 324L890 338L882 369L871 392L868 407L871 422L869 427L861 438L863 464L874 494L907 550L913 555L910 562L905 556L887 563L886 559L877 561L866 569L847 587L837 602L831 625L836 642L832 663L830 668L825 667L820 677L817 676L816 674L813 677L809 676L806 681L789 679L784 684L783 688L779 692L776 692L765 700L761 709L760 716L754 723L741 725L737 722L737 718L735 716L726 713L725 709L735 709L738 706L743 707L745 704L745 701L739 698L742 692L739 683L739 676L736 671L737 663L744 658L744 653L741 648L742 643L730 638L734 638L737 636L737 632L741 626L749 629L751 626L750 616L768 606L779 592L782 592L784 587L781 587L780 579L768 567L766 568L764 566L758 565L753 567L757 572L750 577L749 575L742 572L740 577L737 575L737 572L734 572L732 579L729 576L729 571L728 569L726 573L733 592L731 595L731 598L719 608L715 609L711 607L707 610L715 615L714 621L708 619L706 621L710 626L708 642L710 645L711 642L713 644L716 648L722 649L724 652L721 656L721 661L715 661L711 664L710 667L714 675L703 676L702 668L700 662L704 660L701 658L693 645L691 644L691 640L681 642L678 639L669 638L647 643L639 645L631 650L624 655L624 666L626 676L620 673L615 681L613 693L618 694L614 705L617 709L622 711L624 716L625 724L623 731L617 734L609 750L604 753L600 759L600 762L598 770L599 777L595 777L590 774L573 788L562 777L562 772L558 768L557 760L562 756L558 743L560 736L559 729L563 724L565 723L561 713L560 708L564 699L582 700L585 698L573 683L567 679L549 675L540 680L531 680L526 684L521 694L516 697L516 704L518 706L518 702L522 701L519 708L495 721L488 734L490 740L482 753L469 764L466 778L467 782L471 783L473 786L472 788L465 787L441 776L428 773L415 773L399 779L381 772L358 771L338 773L290 789L283 788L269 791L275 777L279 773L285 782L287 779L310 765L314 760L316 760L316 768L317 768L318 761L322 762L323 761L319 759L320 751L313 744L311 745L304 742L301 745L299 744L298 752L295 753L295 749L287 748L281 750L279 749L275 750L270 749L263 740L260 739L264 725L263 720L255 736L253 750L256 757L260 759L262 767L258 766L243 758L240 752L244 738L241 731L238 731L237 713L247 695L248 686L245 685L241 696L241 688L238 688L240 697L236 698L235 694L233 694L233 699L221 698L210 707L207 715L210 716L208 719L207 727L189 753L187 770L191 776L190 784L192 786L205 789L213 796L225 805L236 810L242 811L247 820L253 821L254 826L253 833L249 832L246 835L248 837L252 838L247 843L250 849L249 856L239 860L232 859L229 857L229 855L231 854L240 857L239 853L241 855L243 850L241 847L235 847L235 852L229 847L226 850L217 850L221 842L218 842L208 846L211 847L211 849L201 856L199 857L196 853L193 857L187 855L184 860L186 864L179 862L169 869L164 869L156 873L150 879L150 885L153 889L151 892L147 894L142 889L136 896L136 897L141 898L147 908L146 917L143 918L141 917L139 913L134 917L134 918L138 919L139 922L138 924L135 923L133 927L127 928L123 934L117 934L112 943L97 983L94 985L93 989L90 990L90 993L93 995L81 1009L68 1014L64 1020L65 1027L62 1026L60 1028L59 1025L62 1021L61 1018L40 1016L7 1004L-2 995L-1 990L-4 985L-12 979L-10 974L0 973L-1 970L-13 962L-15 960L-18 960L-23 956L-28 956L-28 953L-34 949L-41 937L-47 933L-57 936L-56 933L-57 932L-53 931L-55 925L-50 921L-54 920L-54 916L-51 913L-41 909L-40 906L-40 903L-41 901L-51 897L-48 890L-45 889L-46 883L-35 883L-35 880L-39 872L-42 873L-44 864L-47 861L-51 857L-56 856L-49 845L-32 840L-13 822L-5 811L-4 804L-2 803L2 796L3 785L1 775L2 768L-3 770L-10 764L-19 765L-19 770L-24 771L-24 766L-30 768L-26 776L-32 775L-33 771L-36 771L-36 776L-59 782L-64 778L-73 778L-77 773L-94 762L-100 760L-109 752L-117 750L-139 752L-142 751L-147 754L-151 753L-151 748L-163 761L-170 758L-172 759L-175 763L-174 765L-179 765L-199 760L-197 764L-187 767L-193 768L-197 774L-207 779L-205 780L-202 779L-204 784L-209 787L-219 791L-225 786L-234 785L-244 789L-246 791L-245 795L-243 796L-233 788L-227 788L-226 791L-226 794L-232 801L-231 803L-236 802L-244 818L-263 815L-262 820L-268 819L-272 810L-278 806L-279 802L-281 803L-283 802L-286 803L-301 811L-304 815L-322 823L-313 811L-316 809L-324 813L-328 813L-330 814L-331 818ZM681 899L682 892L687 888L693 888L696 892L694 899L689 903L684 904ZM645 829L650 825L649 835L645 844L642 840ZM-66 785L-62 789L-62 791L-66 797L-69 806L-74 811L-83 824L-84 834L-83 839L-81 841L-80 845L-74 855L-94 864L-100 870L-108 871L-112 872L-112 868L-116 865L-113 859L-119 861L-124 851L-119 843L-116 844L-113 843L-100 819L-92 813L-86 801L-77 797L-70 786ZM670 749L673 751L676 758L676 768L676 771L674 771L670 771L660 766L659 762L659 746ZM510 68L529 67L529 76L514 105L495 118L478 125L472 125L469 122L469 118L481 114L481 102L490 90L486 83L475 87L472 81L474 68L482 55L485 48L505 30L513 17L519 16L520 19L514 45L506 66L507 72L509 72ZM704 935L705 938L704 941L699 941L697 940L697 936L699 933L702 933ZM-32 822L-27 817L-24 821L-29 825ZM248 801L252 799L251 802L248 803L246 805L242 804ZM275 258L273 265L258 270L251 260L252 259L253 259L255 261L262 258L267 261L274 257Z"/>
+        <g id="legs"></g>
+        <g id="pins"></g>
+      </svg>
+      <div class="legend"><span><i></i>Booked</span><span><i class="d"></i>Still to book</span></div>
+    </div>
+    <div class="sum">
+      <h2>5 stops, 15 days</h2>
+      <p class="line">A night in Shinjuku, a week in the mountains, then Kanazawa and three nights in Tokyo.</p>
+      <p class="prog"><b id="count">–</b> booked · <span id="togo"></span></p>
+      <div class="sync" id="sync"><span class="dotlive"></span><span>Demo</span></div>
+    </div>
+    <div class="stops" id="stops"></div>
+  </section>
+</main>
+
+<nav class="bar">
+  <div class="wrap">
+    <div class="seg" role="tablist" aria-label="Sections">
+      <button role="tab" id="t-days" aria-controls="p-days" aria-selected="true"><svg class="i"><use href="#cal"/></svg>Itinerary</button>
+      <button role="tab" id="t-book" aria-controls="p-book" aria-selected="false" tabindex="-1"><svg class="i"><use href="#checks"/></svg>Bookings <span class="ct" id="todoct"></span></button>
+      <button role="tab" id="t-eat" aria-controls="p-eat" aria-selected="false" tabindex="-1"><svg class="i"><use href="#food"/></svg>Eat &amp; drink</button>
+      <button role="tab" id="t-see" aria-controls="p-see" aria-selected="false" tabindex="-1"><svg class="i"><use href="#see"/></svg>See &amp; do</button>
+    </div>
+    <div class="rs" id="rstrip" aria-label="Route booking status"></div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section role="tabpanel" id="p-days" aria-labelledby="t-days"><div class="days" id="l-days"></div></section>
+  <section role="tabpanel" id="p-book" aria-labelledby="t-book" hidden>
+    <div class="chips" role="group" aria-label="Filter bookings">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="todo" aria-pressed="false">To book</button>
+      <button data-f="done" aria-pressed="false">Booked</button>
+    </div>
+    <div class="cols" id="list"></div>
+  </section>
+  <section role="tabpanel" id="p-eat" aria-labelledby="t-eat" hidden>
+    <p class="intro"><svg class="i"><use href="#shield"/></svg><span>Sample dining shortlist. Fish icons mark pescatarian picks. Check current menus and hours before visiting.</span></p>
+    <div id="l-eat"></div>
+  </section>
+  <section role="tabpanel" id="p-see" aria-labelledby="t-see" hidden>
+    <p class="intro"><svg class="i"><use href="#shield"/></svg><span>Sample sightseeing notes. Verify opening days and hours before you travel.</span></p>
+    <div id="l-see"></div>
+    <div class="out" id="out"></div>
+  </section>
+</div>
+
+<section class="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How this plan was made</h2>
+    <p class="lead">This interactive demo uses fictional dates and sample bookings. The original planner combined confirmation emails with our own research.</p>
+    <ol class="hw">
+      <li><span class="ic"><svg class="i"><use href="#mail"/></svg></span><div><b>Read from our inbox</b><p>Flights, hotels, trains and the dinner reservation were read from our confirmation emails, with times and terms as booked.</p><button class="go" data-go="book">See the inbox stamps</button></div></li>
+      <li><span class="ic"><svg class="i"><use href="#shield"/></svg></span><div><b>Date checks</b><p>Each restaurant and sight was checked for the original trip. Places that are closed, sold out or meat-only are crossed off with the reason.</p><button class="go" data-go="see" data-to="out">See what we crossed off</button></div></li>
+      <li><span class="ic"><svg class="i"><use href="#users"/></svg></span><div><b>One list for two</b><p>Our private list syncs across phones. Here, tick a train to light up the route in your browser.</p><button class="go" data-go="book">Open the bookings</button></div></li>
+      <li><span class="ic"><svg class="i"><use href="#bell"/></svg></span><div><b>Talks to our other tools</b><p>A Telegram bot pinged us the morning each shinkansen went on sale. One of us runs an AI dining agent; it traded notes with this plan.</p><button class="go" data-go="book">See the bot and agent stamps</button></div></li>
+    </ol>
+    <p class="credits">Made with Claude. Photos via Wikimedia Commons: Hakuba Happo-One by Raita Futo (CC BY 2.0); Kabukicho by Stephen Kelly (CC BY 2.0); Nozawa Onsen by Hideyuki Kamon (CC BY-SA 2.0); Kenroku-en by tab2_dawa (CC BY 2.0); Asakusa in snow by Manish Prabhune (CC BY 2.0). Photos resized and converted to WebP. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Map: Natural Earth.</p>
+  </div>
+</section>
+
+<script>
+{
+const I=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+const STOPS=[
+ {k:"shinjuku",n:"Shinjuku",d:"3 Feb",ni:1,img:"img/shinjuku.webp"},
+ {k:"hakuba",n:"Hakuba",d:"4–8 Feb",ni:4,img:"img/hakuba.webp"},
+ {k:"nozawa",n:"Nozawa Onsen",d:"8–11 Feb",ni:3,img:"img/nozawa.webp"},
+ {k:"kanazawa",n:"Kanazawa",d:"11–13 Feb",ni:2,img:"img/kanazawa.webp"},
+ {k:"tokyo",n:"Tokyo",d:"13–16 Feb",ni:3,img:"img/tokyo.webp"}];
+const P={nrt:[831,544],shinjuku:[705,567],hakuba:[410,352],nozawa:[508,306],nagano:[465,364],iiyama:[493,322],kanazawa:[208,377],tokyo:[745,549]};
+// legs: points, bend, item that books it (null = walk-up, always lit with flight)
+const LEGS=[
+ {p:["nrt","shinjuku"],b:-30,by:"flights"},
+ {p:["shinjuku","hakuba"],b:-60,by:"express"},
+ {p:["hakuba","nozawa"],b:34,by:"mountainbus"},
+ {p:["nozawa","kanazawa"],b:60,by:"westbound"},
+ {p:["kanazawa","tokyo"],b:110,by:"eastbound"},
+ {p:["tokyo","nrt"],b:-26,by:"skyliner"}];
+const ITEMS=[
+ {id:"flights",g:"Flights",t:"Return flights to Japan",d:"Overnight flight to Narita · return on 16 Feb",def:true,src:"mail"},
+ {id:"seats",g:"Flights",t:"Pick seats on both flights",d:"Not assigned yet",def:false},
+ {id:"citystay",g:"Stays",t:"Shinjuku city hotel",d:"3–4 Feb · Near the station",def:true,st:"shinjuku",src:"mail"},
+ {id:"lodge",g:"Stays",t:"Alpine lodge, Hakuba",d:"4–8 Feb",def:true,st:"hakuba",src:"mail"},
+ {id:"villageapt",g:"Stays",t:"Village apartment",d:"8–11 Feb",def:true,st:"nozawa",src:"mail"},
+ {id:"guesthouse",g:"Stays",t:"Kanazawa guesthouse",d:"11–13 Feb · public bath, next to Omicho market",def:true,st:"kanazawa",src:"mail"},
+ {id:"riverstay",g:"Stays",t:"Tokyo riverside hotel",d:"13–16 Feb · ask for late checkout",def:true,st:"tokyo",src:"mail"},
+ {id:"express",g:"Trains & buses",t:"Limited express, Shinjuku → Hakuba",d:"4 Feb 09:15 → 13:00 · reserved, mountain side",def:true,st:"hakuba",src:"mail"},
+ {id:"mountainbus",g:"Trains & buses",t:"Mountain bus, Hakuba → Nagano",d:"8 Feb 14:30 → 16:00 · mobile ticket",def:true,st:"nozawa",src:"mail"},
+ {id:"westbound",g:"Trains & buses",t:"Shinkansen, Iiyama → Kanazawa",d:"11 Feb 10:15 → 11:30 · paper ticket from any JR machine",def:true,st:"kanazawa",src:"bot"},
+ {id:"eastbound",g:"Trains & buses",t:"Shinkansen, Kanazawa → Ueno",d:"13 Feb 11:00 → 13:30 · peak travel day",def:false,st:"tokyo",src:"bot",dl:"Pay now"},
+ {id:"skyliner",g:"Trains & buses",t:"Skyliner, Keisei Ueno → Narita T1",d:"16 Feb ~13:00 · e-ticket, check timetable",src:"check",def:false},
+ {id:"suica",g:"Trains & buses",t:"Suica on both phones",d:"Metro, Nozawa Liner, konbini",def:false},
+ {id:"lifthappo",g:"Ski",t:"Happo-One lift pass",d:"Early-bird 2-day pass works on any two days",src:"check",def:false,st:"hakuba"},
+ {id:"renthakuba",g:"Ski",t:"Ski rental in Hakuba",d:"Rhythm Happo, fast-track pickup",src:"check",def:false,st:"hakuba",dl:"Before 4 Feb"},
+ {id:"school",g:"Ski",t:"Ski school, Happo-One",d:"Lesson on 5 Feb, first day on the snow",def:false,st:"hakuba",dl:"This week"},
+ {id:"nozawapass",g:"Ski",t:"Nozawa 2-day lift pass",d:"9–10 Feb · ¥14,500 pp online",src:"check",def:false,st:"nozawa"},
+ {id:"nozawarent",g:"Ski",t:"Ski rental in Nozawa",d:"Salomon Station, 2-day set",src:"check",def:false,st:"nozawa"},
+ {id:"shirouma",g:"Mountains",t:"Shirouma Sauna slot",d:"Wood-fired, snow dive · 2-hour session, 5–7 Feb",src:"check",def:false,st:"hakuba"},
+ {id:"hakubadinner",g:"Mountains",t:"1–2 dinners in Hakuba",d:"Izakaya Kakuichi, Izakaya Hie or Hummingbird",src:"check",def:false,st:"hakuba"},
+ {id:"tengu",g:"Mountains",t:"Sushi dinner, 9 Feb",d:"Tengu Sushi, Edomae course · compared with our dining agent's pick",def:false,st:"nozawa",src:"agent",dl:"Book now"},
+ {id:"wakagiri",g:"Mountains",t:"Call Wakagiri for 10 Feb",d:"Phone only, opens 7 days ahead at 8:00 Japan time",src:"check",def:false,st:"nozawa",dl:"3 Feb, 8:00"},
+ {id:"mitsukawa",g:"Kanazawa",t:"Dinner 11 Feb: Sushi Mitsukawa",d:"Omakase in Higashi Chaya",def:false,st:"kanazawa",src:"agent"},
+ {id:"otome",g:"Kanazawa",t:"Dinner 12 Feb: Otome Zushi",d:"Michelin 2★, phone or Tableall · backup Itaru izakaya",def:false,st:"kanazawa",src:"agent"},
+ {id:"myoryuji",g:"Kanazawa",t:"Myoryuji ninja temple, 12 Feb",d:"Phone booking only, English OK",src:"check",def:false,st:"kanazawa"},
+ {id:"ashigaru",g:"Kanazawa",t:"Ashigaru onigiri breakfast, 12 Feb",d:"Walk-ins get turned away",src:"check",def:false,st:"kanazawa"},
+ {id:"museum21",g:"Kanazawa",t:"21st Century Museum, 11 Feb",d:"¥1,000 online · pool waitlist opens 09:00 on the day",src:"check",def:false,st:"kanazawa"},
+ {id:"saneitei",g:"Kanazawa",t:"Saneitei tea-cocktail bar",d:"5 seats, same-day booking: try from the train",src:"check",def:false,st:"kanazawa"},
+ {id:"farewell",g:"Tokyo",t:"Farewell dinner in Tokyo",d:"15 Feb · rooftop restaurant",def:true,st:"tokyo",src:"mail"},
+ {id:"lambert",g:"Tokyo",t:"LAMBERT matcha house",d:"Bookings open 30 Jan for the next two weeks",src:"check",def:false,st:"tokyo",dl:"30 Jan"},
+ {id:"teamlab",g:"Tokyo",t:"teamLab Planets tickets",d:"Timed entry, 14 Feb",src:"check",def:false,st:"tokyo"},
+ {id:"tokyodinner",g:"Tokyo",t:"Sushi dinner, 14 Feb",d:"Ginza Sushiko Honten or Sushi Kimura",src:"check",def:false,st:"tokyo"},
+ {id:"insurance",g:"Before we go",t:"Travel insurance with ski cover",def:false,dl:"Before 2 Feb"},
+ {id:"goggles",g:"Before we go",t:"Pack ski goggles",def:false,dl:"Before 2 Feb"}];
+const SRC={check:["shield","Date checks"],mail:["mail","Email example"],bot:["bell","Bot reminder"],agent:["spark","Dining agent"]};
+const DAYS=[
+ {date:"2024-02-02",w:"Fri",n:"2",m:"Feb",c:"Leaving home",ev:[["car","Airport transfer","Leave time for check-in","16:00"],["plane","Overnight flight to Narita","Arrive Saturday morning","20:00",1,"mail"]]},
+ {date:"2024-02-03",w:"Sat",n:"3",m:"Feb",c:"Shinjuku",ev:[["train","Narita Express to Shinjuku","JR counter downstairs at T1, 80–90 min","12:30",1],["bed","Shinjuku city hotel","Near the station","",0,"mail"],["onsen","Thermae-yu spa","Right next door"],["drink","Omoide Yokocho or Golden Gai","If we still have energy"]]},
+ {date:"2024-02-04",w:"Sun",n:"4",m:"Feb",c:"To Hakuba",ev:[["ticket","Collect every Eki-net ticket","Green JR machine, same card we paid with","09:30"],["train","Limited express to Hakuba","Arrives 13:00, mountain-side seats","09:15",1,"mail"],["bed","Alpine lodge","Pick up the rental skis","",0,"mail"],["drink","Hakuba Taproom","Open Thu–Sun only, so tonight"]]},
+ {date:"2024-02-05",span:"5–7",w:"Mon–Wed",n:"5",m:"Feb",c:"Hakuba",ev:[["ski","Ski school, then Happo-One","Early-bird pass covers two days"],["ski","One day at Tsugaike or Iwatake","Iwatake gondola: terrace, City Bakery, the swing"],["onsen","Shirouma Sauna","Wood-fired, roll in the snow"],["food","Dinners in Happo and Echoland","Kakuichi, Hie, Hummingbird"]]},
+ {date:"2024-02-08",w:"Thu",n:"8",m:"Feb",c:"To Nozawa Onsen",ev:[["ski","Half day on the slopes or an onsen","Bags wait at Alpine lodge"],["bus","Mountain bus to Nagano","Arrives 16:00, mobile ticket","14:30",1,"mail"],["train","Local connection to Iiyama","Non-reserved car, 11 minutes","17:10"],["bus","Nozawa Onsen Liner","¥600 on Suica, backup 20:15","18:00"],["bed","Village apartment","","",0,"mail"],["food","Arrival night, late and easy","Food Village, Toyo Ramen, then a village bath"]]},
+ {date:"2024-02-09",span:"9–10",w:"Fri–Sat",n:"9",m:"Feb",c:"Nozawa Onsen",ev:[["ski","Ski Nozawa","Explore the upper runs"],["onsen","Soto-yu crawl","13 free village baths: towel, soap, coins for the box"],["food","Sushi dinner","Tengu Sushi","19:00",1],["food","Wakagiri, 10 Feb","Own soba and sushi on Koshihikari rice"]]},
+ {date:"2024-02-11",w:"Sun",n:"11",m:"Feb",c:"To Kanazawa",ev:[["bus","Liner to Iiyama","","09:30"],["train","Shinkansen to Kanazawa","Arrives 11:30","10:15",1,"mail"],["bed","Kanazawa guesthouse","Drop bags, next to Omicho","",0,"mail"],["food","Lunch at Omicho market","Nodoguro rice at Tonariya or kaisendon at Yamasan","12:15"],["see","21st Century Museum","Our only open day for it","14:00"],["see","D.T. Suzuki Museum","Last entry 16:30","15:45"],["food","Sushi Mitsukawa","Then tea cocktails at Saneitei","19:00"]]},
+ {date:"2024-02-12",w:"Mon",n:"12",m:"Feb",c:"Kanazawa",ev:[["coffee","Ashigaru onigiri breakfast","Made in front of you","08:00"],["see","Kenrokuen and the snow ropes","Matcha at Shigure-tei","09:00"],["see","Nagamachi samurai streets","Nomura house, coffee at Townsfolk","11:00"],["see","Myoryuji, the ninja temple","Then the quiet Nishi Chaya street","13:00"],["see","Higashi Chaya and gold leaf","Kazuemachi at blue hour","15:00"],["food","Otome Zushi","Bar Amaneko after","19:00"]]},
+ {date:"2024-02-13",w:"Tue",n:"13",m:"Feb",c:"To Tokyo",ev:[["food","Omicho breakfast","Kutani porcelain at Junpudo","07:30"],["train","Shinkansen to Ueno","Arrives 13:30, taxi 10 min to our hotel","11:00",1],["bed","Tokyo riverside hotel","Sumida river side","",0,"mail"],["see","Ameyoko market, Skytree at dusk","Senso-ji at night, quieter and lit"],["food","Komagata Dozeu","1801 hotpot house, 5 min away"]]},
+ {date:"2024-02-14",w:"Wed",n:"14",m:"Feb",c:"Tokyo",ev:[["food","Tsukiji outer market","Breakfast at the market","07:00"],["see","teamLab Planets","Toyosu, timed entry"],["see","Ginza afternoon","Itoya, Okuno Building, Kitte rooftop"],["food","Early sushi dinner","Sushiko Honten or Sushi Kimura"]]},
+ {date:"2024-02-15",w:"Thu",n:"15",m:"Feb",c:"Tokyo",ev:[["coffee","Kuramae and Kappabashi","Ceramics, tea, cream puffs"],["food","Soba at Kanda Yabu","Queue, no bookings","16:00"],["spark","Farewell dinner","Rooftop restaurant","19:30",1,"mail"],["train","Home by metro or taxi","Evening visit at Senso-ji on the way"]]},
+ {date:"2024-02-16",w:"Fri",n:"16",m:"Feb",c:"Flying home",ev:[["see","Morning walk at Senso-ji","Before the crowds"],["food","Toriton sushi, Oshiage","Shopping at Solamachi"],["train","Skyliner to Narita T1","","13:00"],["plane","Flight home","Evening departure","18:00",1,"mail"]]}];
+// places: [name, note, icon, tags]  tags: f=pescatarian pick, ph=phone booking, wi=walk-in, sd=same-day, sv=Sam & Victor
+const EAT=[
+ {k:"hakuba",n:"Hakuba",s:"4–8 Feb",p:[
+  ["Izakaya Kakuichi","8–10 seats in Happo; book ahead","food",["f"]],
+  ["Izakaya Hie","Echoland, books up in winter","food",["f"]],
+  ["Hummingbird","Five tables in Wadano","food",[]],
+  ["Sushi Sakai","Sushi counter in the valley","fish",["f"]],
+  ["Mocking Bird","Echoland bar, ask for the Ken Special · closed Wed","drink",[]],
+  ["Holy Smokes","Speakeasy behind a cigarette machine","drink",[]]]},
+ {k:"nozawa",n:"Nozawa Onsen",s:"8–11 Feb",p:[
+  ["Tengu Sushi","Edomae courses at Tanuki · our Sushi dinner","fish",["f"]],
+  ["Wakagiri","Own soba and udon, tatami rooms · slots 17:00–18:30","food",["f","ph"]],
+  ["Sobadokoro Daimon","Third-generation soba, veggie options","food",["f","wi"]],
+  ["Toyo Ramen","Under Tokiwaya ryokan, from ¥800","food",["wi"]],
+  ["Food Village","Street stalls when everything is full","food",["wi"]],
+  ["Yama Bar","Just past Oyu bath, takes bookings","drink",[]]]},
+ {k:"kanazawa",n:"Kanazawa",s:"11–13 Feb",p:[
+  ["Sushi Mitsukawa","Omakase in Higashi Chaya, crab option","fish",["f"]],
+  ["Otome Zushi","Michelin 2★, closed Sun and Wed · so 12 Feb","fish",["f","ph"]],
+  ["Tonariya","Nodoguro kamameshi at Omicho, ~20 min","fish",["f","sv"]],
+  ["Ashigaru Onigiri","20+ fillings, base set has no meat","coffee",["f","sv"]],
+  ["Saneitei","Tea cocktails, five seats","drink",["sd","sv"]],
+  ["Snow crab","A seasonal special","fish",["f"]]]},
+ {k:"tokyo",n:"Tokyo",s:"13–16 Feb",p:[
+  ["Komagata Dozeu","Since 1801 · mostly walk-in","food",["wi"]],
+  ["Sushiko Honten, Ginza","Since 1885, sushi counter","fish",["f"]],
+  ["Kanda Yabu Soba","no bookings","food",["wi"]],
+  ["Marugin, Ginza","Standing izakaya, sashimi, English menu","drink",["f","sv"]],
+  ["Toriton, Oshiage","Conveyor sushi, in the shopping centre","fish",["f"]],
+  ["Kissa Hangetsu, Kuramae","Cream puffs, 15 min walk from the hotel","coffee",["sv"]]]}];
+const SEE=[
+ {k:"hakuba",n:"Hakuba",s:"4–8 Feb",p:[
+  ["Happo-One","Main mountain, ski school at the base","ski",[]],
+  ["Iwatake gondola","terrace, City Bakery, the Yoo-Hoo swing","ski",[]],
+  ["Shirouma Sauna","Wood-fired, snow dive, 2-hour slots","onsen",[]],
+  ["Village onsens","Happo-no-Yu, Mimizuku-no-Yu, Kurashita-no-Yu","onsen",[]]]},
+ {k:"nozawa",n:"Nozawa Onsen",s:"8–11 Feb",p:[
+  ["Soto-yu crawl","13 free village baths, start at Oyu","onsen",[]],
+  ["Ogama spring","Look only; onsen eggs at Yurari","see",[]],
+  ["Sparena","Swimsuit onsen when it snows hard","onsen",[]]]},
+ {k:"kanazawa",n:"Kanazawa",s:"11–13 Feb",p:[
+  ["21st Century Museum","Only 11 Feb works: closed Mondays in this example","see",[]],
+  ["Kenrokuen","08:00–17:00, yukitsuri snow ropes","see",[]],
+  ["Myoryuji","The ninja temple, ¥1,200 cash","see",["ph"]],
+  ["Nishi Chaya","100 m geisha street, quieter than Higashi","see",["sv"]],
+  ["Kazuemachi","Tiny teahouse lane across the river","see",["sv"]],
+  ["Hakuichi gold leaf","Workshop in Higashi Chaya, online form","see",[]]]},
+ {k:"tokyo",n:"Tokyo",s:"13–16 Feb",p:[
+  ["teamLab Planets","Allow two hours","see",[]],
+  ["Skytree","Evening views, 15 min walk","see",[]],
+  ["Senso-ji","Evening visit after dark","see",[]],
+  ["Kappabashi","Knives, hinoki boards, ceramics · closes 17:30","see",["sv"]],
+  ["Mori Art Museum","Indoor sky deck, never weather-cancelled","see",["sv"]],
+  ["Head Spa Kuu","120 min, Omotesando · book ahead","onsen",["sv"]]]}];
+const TAG={f:["fish","Pescatarian pick"],ph:["phone","Phone booking"],wi:["clock","Walk-in"],sd:["clock","Same-day booking"],sv:["video","From a YouTube guide"]};
+const OUT=[
+ ["Mountain sauna on arrival","the last session starts before our train arrives"],
+ ["A five-seat cocktail bar for Saturday","same-day requests only, so we kept a backup"],
+ ["Wagyu tasting menu","no seafood option for the full course"],
+ ["A second museum on Monday","closed on our last full day in Kanazawa"]];
+const state={}, key="japan-winter-demo:v1";
+let filter="all";
+const $=id=>document.getElementById(id);
+function restore(){
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key))||{};setSync(true,"Demo · saved in this browser")}
+ catch{setSync(false,"Demo · session only")}
+ ITEMS.forEach(i=>state[i.id]=typeof saved[i.id]==="boolean"?saved[i.id]:i.def);
+}
+window.addEventListener("storage",e=>{if(e.key===key){restore();render()}});
+function curve(pts,b){
+  const q=pts.map(k=>P[k]);
+  if(q.length>2||!b)return "M"+q.map(p=>p.join(" ")).join("L");
+  const [a,c]=q,mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2,dx=c[0]-a[0],dy=c[1]-a[1],l=Math.hypot(dx,dy)||1;
+  return `M${a[0]} ${a[1]}Q${mx-dy/l*b} ${my+dx/l*b} ${c[0]} ${c[1]}`;
+}
+function drawMap(){
+  $("rstrip").innerHTML=STOPS.map((s,k)=>(k?`<i id="rl-${k}"><b></b></i>`:"")+`<span id="rs-${s.k}">${s.n.replace(" Onsen","")}</span>`).join("");
+  $("legs").innerHTML=LEGS.map((g,k)=>{const d=curve(g.p,g.b);return `<path class="leg base" d="${d}"/><path class="leg lit${state[g.by]?" on":""}" id="leg${k}" pathLength="1" d="${d}"/>`}).join("");
+  const lab={shinjuku:[-14,30,"end"],hakuba:[-16,6,"end"],nozawa:[0,-22,"middle"],kanazawa:[0,-22,"middle"],tokyo:[18,-12,"start"]};
+  $("pins").innerHTML=`<g class="air"><circle cx="${P.nrt[0]}" cy="${P.nrt[1]}" r="6"/><text x="${P.nrt[0]+12}" y="${P.nrt[1]+28}" style="font:600 17px sans-serif;fill:var(--mute)">Narita</text></g>`+
+   STOPS.map((s,k)=>{const [x,y]=P[s.k],[lx,ly,an]=lab[s.k];return `<g class="pin" id="pin-${s.k}"><circle cx="${x}" cy="${y}" r="13"/><text class="n" x="${x}" y="${y+5}" text-anchor="middle">${k+1}</text><text x="${x+lx}" y="${y+ly}" text-anchor="${an}">${s.n.replace(" Onsen","")}</text></g>`}).join("");
+}
+function render(keepList){
+  const done=ITEMS.filter(i=>state[i.id]).length,tot=ITEMS.length;
+  $("count").textContent=done+" of "+tot;
+  $("togo").textContent=(tot-done)+" to go";
+  $("todoct").textContent=tot-done;
+  LEGS.forEach((g,k)=>{const el=$("leg"+k);if(el)el.classList.toggle("on",!!state[g.by])});
+  const stayOk=k=>{const st=ITEMS.filter(i=>i.st===k&&/Stays/.test(i.g));return st.length>0&&st.every(i=>state[i.id])};
+  STOPS.forEach((s,k)=>{const sp=$("rs-"+s.k);if(sp)sp.classList.toggle("ok",stayOk(s.k));const lg=$("rl-"+k);if(lg)lg.classList.toggle("on",!!state[LEGS[k].by])});
+  $("stops").innerHTML=STOPS.map(s=>{const its=ITEMS.filter(i=>i.st===s.k),left=its.filter(i=>!state[i.id]).length;
+    return `<button class="stop" data-st="${s.k}" aria-label="${s.n}, show bookings"><div class="ph" style="background-image:url(${s.img})"></div><div class="tx"><b>${s.n}</b><small>${s.d} · ${s.ni} night${s.ni>1?"s":""}</small><span class="badge${left?"":" ok"}">${left?left+" to book":I("check")+"All set"}</span></div></button>`}).join("");
+  STOPS.forEach(s=>{const pin=$("pin-"+s.k);if(pin){const st=ITEMS.filter(i=>i.st===s.k&&/Stays/.test(i.g));pin.classList.toggle("ok",st.length>0&&st.every(i=>state[i.id]))}});
+  if(keepList)return;
+  const groups=[...new Set(ITEMS.map(i=>i.g))];
+  $("list").innerHTML=groups.map(g=>{
+    const all=ITEMS.filter(i=>i.g===g),its=all.filter(i=>filter==="all"||(filter==="done")===!!state[i.id]);
+    if(!its.length)return"";
+    return `<div class="grp"><h3>${g}<span>${all.filter(i=>state[i.id]).length}/${all.length}</span></h3>`+its.map(i=>{
+      const tg=[];if(!state[i.id]&&i.dl)tg.push(`<span class="tag due">${I("clock")}${i.dl}</span>`);
+      if(i.src)tg.push(`<span class="tag src">${I(SRC[i.src][0])}${SRC[i.src][1]}</span>`);
+      return `<label class="it${state[i.id]?" done":""}"><input type="checkbox" data-id="${i.id}"${state[i.id]?" checked":""}><div><div class="t">${i.t}</div>${i.d?`<div class="d">${i.d}</div>`:""}${tg.length?`<div class="tags">${tg.join("")}</div>`:""}</div></label>`}).join("")+"</div>"}).join("")||`<p class="empty">${filter==="todo"?"Everything is booked.":"Nothing booked yet."}</p>`;
+}
+function renderStatic(){
+  $("countdown").lastChild.textContent="15-day demo";
+  $("l-days").innerHTML=DAYS.map((d,k)=>{
+    const isT=false;
+    return `<article class="day${isT?" today":""}"${isT?' id="today"':""}><div class="dnum"><small>${d.w}</small><b>${d.span||d.n}</b><em>${d.m}</em></div><div><div class="dh"><h3>${d.c}</h3>${isT?'<span class="tg">Today</span>':""}</div><ul class="ev">`+
+     d.ev.map(e=>`<li${e[4]?' class="k"':""}><span class="ic">${I(e[0])}</span><span class="x">${e[1]}${e[5]?`<span class="pv" title="Email example">${I("mail")}<span>Email example</span></span>`:""}${e[2]?`<span class="s">${e[2]}</span>`:""}</span>${e[3]?`<time>${e[3]}</time>`:"<span></span>"}</li>`).join("")+"</ul></div></article>"}).join("");
+  const places=arr=>`<div class="cols">`+arr.map(c=>{const s=STOPS.find(x=>x.k===c.k);return `<div class="grp pg"><div class="city"><div class="ph" style="background-image:url(${s.img})"></div><div><h2>${c.n}</h2><small>${I("shield")}All ${c.p.length} shortlisted · ${c.s}</small></div></div>`+
+    c.p.map(p=>`<div class="p"><span class="ic">${I(p[2])}</span><div><b>${p[0]}</b><div class="d">${p[1]}</div>${p[3].length?`<div class="tags">${p[3].map(t=>`<span class="tag">${I(TAG[t][0])}${TAG[t][1]}</span>`).join("")}</div>`:""}</div></div>`).join("")+"</div>"}).join("")+"</div>";
+  $("l-eat").innerHTML=places(EAT);$("l-see").innerHTML=places(SEE);
+  $("out").innerHTML=`<h3>Crossed off, and why</h3><p>Places we found in videos and guides that don't work in this example.</p><ul>`+OUT.map(o=>`<li>${I("xo")}<div><b>${o[0]}</b> <span>· ${o[1]}</span></div></li>`).join("")+"</ul>";
+}
+function setSync(live,txt){const s=$("sync");s.classList.toggle("live",live);s.lastChild.textContent=txt}
+
+const tabs=[...document.querySelectorAll("[role=tab]")];
+function show(tab,focus,scroll){tabs.forEach(t=>{const on=t===tab;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;$(t.getAttribute("aria-controls")).hidden=!on});if(focus)tab.focus();try{history.replaceState(null,"","#"+tab.id.slice(2))}catch(e){}if(scroll)document.querySelector(".bar").scrollIntoView({behavior:"smooth"})}
+tabs.forEach((t,k)=>{t.addEventListener("click",()=>show(t));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();show(tabs[(k+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length],true)}})});
+document.querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("stops").addEventListener("click",e=>{const b=e.target.closest(".stop");if(!b)return;filter="all";document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));render();show($("t-book"),false,true)});
+$("list").addEventListener("change",async e=>{
+  const id=e.target.dataset.id;if(!id)return;state[id]=e.target.checked;render(true);
+  const row=e.target.closest(".it"),it=ITEMS.find(i=>i.id===id),all=ITEMS.filter(i=>i.g===it.g);
+  row.classList.toggle("done",state[id]);row.closest(".grp").querySelector("h3 span").textContent=all.filter(i=>state[i.id]).length+"/"+all.length;
+  try{localStorage.setItem(key,JSON.stringify(state))}catch{setSync(false,"Demo · changes only last until reload")}
+  render();
+  document.querySelector('input[data-id="'+id+'"]')?.focus({preventScroll:true});
+});
+document.querySelector(".hw").addEventListener("click",e=>{const b=e.target.closest(".go");if(!b)return;show($("t-"+b.dataset.go),false,!b.dataset.to);if(b.dataset.to)setTimeout(()=>$(b.dataset.to).scrollIntoView({behavior:"smooth",block:"start"}),50)});
+restore();renderStatic();drawMap();render();
+const start=tabs.find(t=>t.id==="t-"+location.hash.slice(1));if(start)show(start);
+}
+</script>
+</body>
+</html>
